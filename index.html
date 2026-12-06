@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="منصة نيزاد (NEIZAD) - منظومة رائدة للتطبيقات والألعاب والحلول الرقمية المبتكرة: صراع الصناديق وولائي." />
+  <title id="page-title">نيزاد | منصة التطبيقات والحلول الرقمية</title>
+
+  <!-- Google Fonts: Cairo for crisp Arabic & Plus Jakarta Sans / Inter for English -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            ar: ['Cairo', 'sans-serif'],
+            en: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#060A13',
+            surface: '#0D1424',
+          },
+          animation: {
+            'float-slow': 'float 7s ease-in-out infinite',
+            'pulse-soft': 'pulseSoft 4s ease-in-out infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-10px)' },
+            },
+            pulseSoft: {
+              '0%, 100%': { opacity: '0.55' },
+              '50%': { opacity: '0.9' },
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Subtle background grid pattern that adapts to light/dark mode */
+    .bg-grid-pattern {
+      background-size: 36px 36px;
+      background-image: radial-gradient(circle, rgba(99, 102, 241, 0.14) 1px, transparent 1px);
+    }
+    .dark .bg-grid-pattern {
+      background-image: radial-gradient(circle, rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+    }
+    /* Flip directional icons cleanly when switching between RTL and LTR */
+    [dir="rtl"] .rtl-flip {
+      transform: scaleX(-1);
+    }
+  </style>
+</head>
+
+<body class="font-ar bg-slate-50 text-slate-900 dark:bg-obsidian dark:text-slate-100 antialiased selection:bg-indigo-500 selection:text-white overflow-x-hidden transition-colors duration-300">
+
+  <!-- Ambient Background Glow Effects -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+    <div class="absolute inset-0 bg-grid-pattern opacity-80"></div>
+    <div class="absolute -top-32 start-1/4 w-80 h-80 md:w-[32rem] md:h-[32rem] bg-indigo-500/20 dark:bg-indigo-600/20 rounded-full blur-3xl animate-pulse-soft"></div>
+    <div class="absolute top-1/3 -end-24 w-72 h-72 md:w-[28rem] md:h-[28rem] bg-cyan-400/15 dark:bg-cyan-500/15 rounded-full blur-3xl animate-pulse-soft"></div>
+    <div class="absolute bottom-0 start-1/3 w-72 h-72 md:w-[26rem] md:h-[26rem] bg-emerald-400/10 dark:bg-emerald-500/10 rounded-full blur-3xl"></div>
+  </div>
+
+  <!-- Toast Notification Box (Replaces alert()) -->
+  <div id="toast-container" class="fixed bottom-6 start-1/2 -translate-x-1/2 rtl:translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300">
+    <div class="flex items-center gap-3 px-5 py-3 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-2xl border border-slate-700 dark:border-slate-200 text-sm font-semibold">
+      <svg class="w-5 h-5 text-emerald-400 dark:text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+      </svg>
+      <span id="toast-message">تم النسخ بنجاح</span>
+    </div>
+  </div>
+
+  <!-- ==================== NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-40 backdrop-blur-xl bg-white/80 dark:bg-obsidian/80 border-b border-slate-200/80 dark:border-slate-800/80 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-18 py-3">
+
+        <!-- Brand Logo -->
+        <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-600 via-blue-600 to-cyan-500 p-[2px] shadow-lg shadow-indigo-500/25 group-hover:scale-105 transition-transform">
+            <div class="w-full h-full rounded-[14px] bg-slate-950 flex items-center justify-center">
+              <!-- Geometric NEIZAD "N" Emblem -->
+              <svg class="w-6 h-6 text-white" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M7 24V8L16 19.5V8M16 24V12.5L25 24V8" stroke="url(#neizadGrad)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <defs>
+                  <linearGradient id="neizadGrad" x1="7" y1="8" x2="25" y2="24" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#38BDF8"/>
+                    <stop offset="1" stop-color="#818CF8"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-slate-900 via-indigo-700 to-cyan-600 dark:from-white dark:via-indigo-200 dark:to-cyan-300 bg-clip-text text-transparent">
+              NEIZAD
+            </span>
+            <span data-i18n="brandTagline" class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 -mt-1">
+              منصة التطبيقات الذكية
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+          <a href="#apps" data-i18n="navApps" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors">
+            تطبيقات المنصة
+          </a>
+          <a href="#features" data-i18n="navFeatures" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors">
+            مميزات نيزاد
+          </a>
+          <a href="#about" data-i18n="navAbout" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors">
+            عن المنصة
+          </a>
+          <a href="#contact" data-i18n="navContact" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors">
+            تواصل معنا
+          </a>
+        </nav>
+
+        <!-- Action Controls: Language Switcher, Theme Toggle, Mobile Menu -->
+        <div class="flex items-center gap-2">
+          <!-- Language Switcher Button -->
+          <button
+            id="lang-toggle"
+            type="button"
+            aria-label="Switch Language"
+            class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 dark:bg-slate-800/90 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700/80 transition-all active:scale-95"
+          >
+            <svg class="w-4 h-4 text-indigo-500 dark:text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 100-18 9 9 0 000 18z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.6 9h16.8M3.6 15h16.8M12 3a15.3 15.3 0 014 9 15.3 15.3 0 01-4 9 15.3 15.3 0 01-4-9 15.3 15.3 0 014-9z" />
+            </svg>
+            <span id="lang-label">English</span>
+          </button>
+
+          <!-- Dark / Light Theme Toggle -->
+          <button
+            id="theme-toggle"
+            type="button"
+            aria-label="Toggle Theme"
+            class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/90 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-300 border border-slate-200 dark:border-slate-700/80 transition-all active:scale-95"
+          >
+            <!-- Sun Icon (shown in dark mode) -->
+            <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m8.66-13.66l-.71.71M4.05 19.95l-.71.71M21 12h-1M4 12H3m16.95 7.95l-.71-.71M4.05 4.05l-.71-.71M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <!-- Moon Icon (shown in light mode) -->
+            <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </button>
+
+          <!-- Mobile Hamburger Menu Button -->
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Open Menu"
+            class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700/80"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobile-menu" class="hidden md:hidden pb-4 pt-2 border-t border-slate-200 dark:border-slate-800 space-y-1">
+        <a href="#apps" data-i18n="navApps" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">تطبيقات المنصة</a>
+        <a href="#features" data-i18n="navFeatures" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">مميزات نيزاد</a>
+        <a href="#about" data-i18n="navAbout" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">عن المنصة</a>
+        <a href="#contact" data-i18n="navContact" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">تواصل معنا</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="relative pt-14 pb-12 sm:pt-20 sm:pb-16 lg:pt-24 lg:pb-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+
+        <!-- Ecosystem Live Pill Badge -->
+        <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-200/80 dark:border-indigo-400/20 text-indigo-700 dark:text-indigo-300 text-xs sm:text-sm font-bold mb-7 shadow-sm">
+          <span class="relative flex h-2.5 w-2.5">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+          </span>
+          <span data-i18n="heroBadge">منصة نيزاد الرسمية • منظومة تطبيقات رقمية متكاملة</span>
+        </div>
+
+        <!-- Main Hero Title -->
+        <h1 class="max-w-4xl mx-auto text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.2] text-slate-900 dark:text-white mb-6">
+          <span data-i18n="heroTitlePrefix">بوابتك الموحدة إلى عالم</span>
+          <span class="bg-gradient-to-r from-indigo-600 via-blue-500 to-cyan-400 dark:from-indigo-400 dark:via-cyan-300 dark:to-emerald-300 bg-clip-text text-transparent block sm:inline mt-1 sm:mt-0" data-i18n="heroTitleHighlight">
+            تطبيقات نيزاد
+          </span>
+        </h1>
+
+        <!-- Hero Subtitle -->
+        <p data-i18n="heroSubtitle" class="max-w-2xl mx-auto text-base sm:text-lg lg:text-xl text-slate-600 dark:text-slate-300 leading-relaxed mb-9">
+          نطوّر في منصة <strong class="text-slate-900 dark:text-white">NEIZAD</strong> تطبيقات وألعاباً رقمية حديثة تجمع بين المتعة التنافسية والحلول الذكية للولاء والمكافآت، بتجربة سريعة ومصممة بأعلى معايير الجودة.
+        </p>
+
+        <!-- Primary Hero Buttons -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4 mb-12">
+          <a href="#apps" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl font-bold text-base text-white bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 shadow-xl shadow-indigo-600/25 hover:shadow-indigo-500/40 hover:-translate-y-0.5 transition-all">
+            <span data-i18n="heroCtaPrimary">تصفح تطبيقات المنصة</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+            </svg>
+          </a>
+          <a href="#about" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl font-bold text-base text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-900/90 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700/80 shadow-sm transition-all">
+            <span data-i18n="heroCtaSecondary">تعرّف على رؤيتنا</span>
+          </a>
+        </div>
+
+        <!-- Quick Platform Metrics Strip -->
+        <div class="max-w-4xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+          <div class="p-4 rounded-2xl bg-white/80 dark:bg-surface/80 backdrop-blur border border-slate-200/80 dark:border-slate-800/90 shadow-sm">
+            <div class="text-2xl sm:text-3xl font-black text-indigo-600 dark:text-indigo-400">2+</div>
+            <div data-i18n="statApps" class="text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-400 mt-1">تطبيقات رئيسية فعالة</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-white/80 dark:bg-surface/80 backdrop-blur border border-slate-200/80 dark:border-slate-800/90 shadow-sm">
+            <div class="text-2xl sm:text-3xl font-black text-cyan-600 dark:text-cyan-400">99.9%</div>
+            <div data-i18n="statUptime" class="text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-400 mt-1">استجابة فورية للواجهات</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-white/80 dark:bg-surface/80 backdrop-blur border border-slate-200/80 dark:border-slate-800/90 shadow-sm">
+            <div class="text-2xl sm:text-3xl font-black text-emerald-600 dark:text-emerald-400">AR / EN</div>
+            <div data-i18n="statBilingual" class="text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-400 mt-1">دعم كامل للعربية والإنجليزية</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-white/80 dark:bg-surface/80 backdrop-blur border border-slate-200/80 dark:border-slate-800/90 shadow-sm">
+            <div class="text-2xl sm:text-3xl font-black text-amber-500 dark:text-amber-400">24/7</div>
+            <div data-i18n="statCloud" class="text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-400 mt-1">بنية سحابية متطورة</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PLATFORM APPLICATIONS SHOWCASE (CENTERPIECE) ==================== -->
+    <section id="apps" class="py-14 sm:py-20 relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Section Header -->
+        <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+          <span data-i18n="appsEyebrow" class="inline-block px-3.5 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-cyan-100 dark:bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-500/20 mb-4">
+            تطبيقاتنا الرسمية
+          </span>
+          <h2 data-i18n="appsHeading" class="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 dark:text-white mb-4">
+            تطبيقات منصة نيزاد
+          </h2>
+          <p data-i18n="appsSubheading" class="text-base sm:text-lg text-slate-600 dark:text-slate-400">
+            اختر التطبيق الذي ترغب باستكشافه للانتقال مباشرة إلى موقعه الرسمي والاطلاع على كافة المزايا وروابط التحميل.
+          </p>
+        </div>
+
+        <!-- Two Main Flagship App Cards -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-7 lg:gap-8">
+
+          <!-- ========== APP 1: CLASH OF BOXES (صراع الصناديق) ========== -->
+          <article class="group relative rounded-3xl p-[1.5px] bg-gradient-to-br from-indigo-500/50 via-purple-500/30 to-cyan-500/40 hover:from-indigo-500 hover:via-purple-500 hover:to-cyan-400 transition-all duration-300 shadow-xl shadow-indigo-950/10 dark:shadow-indigo-950/40 hover:-translate-y-1.5">
+            <div class="relative h-full rounded-[22.5px] bg-white dark:bg-surface p-7 sm:p-9 flex flex-col justify-between overflow-hidden">
+
+              <!-- Decorative Corner Glow -->
+              <div class="absolute -top-20 -end-20 w-56 h-56 bg-indigo-500/15 dark:bg-indigo-500/20 rounded-full blur-3xl group-hover:scale-125 transition-transform duration-500 pointer-events-none"></div>
+
+              <div>
+                <!-- Card Header: Icon + Category Badge -->
+                <div class="flex items-start justify-between gap-4 mb-6">
+                  <!-- Custom Inline SVG Icon for Clash of Boxes -->
+                  <div class="w-18 h-18 sm:w-20 sm:h-20 p-3.5 rounded-2xl bg-gradient-to-br from-indigo-600 via-violet-600 to-cyan-500 shadow-lg shadow-indigo-600/30 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                    <svg class="w-11 h-11 text-white" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <!-- Isometric Battle Box Grid Emblem -->
+                      <rect x="6" y="6" width="16" height="16" rx="4" fill="white" fill-opacity="0.95"/>
+                      <rect x="26" y="6" width="16" height="16" rx="4" stroke="white" stroke-width="2.5" stroke-dasharray="4 3"/>
+                      <rect x="6" y="26" width="16" height="16" rx="4" stroke="white" stroke-width="2.5" stroke-opacity="0.75"/>
+                      <rect x="26" y="26" width="16" height="16" rx="4" fill="#38BDF8"/>
+                      <path d="M14 14L34 34" stroke="#4F46E5" stroke-width="3" stroke-linecap="round"/>
+                      <circle cx="14" cy="14" r="3" fill="#4F46E5"/>
+                      <circle cx="34" cy="34" r="3" fill="white"/>
+                    </svg>
+                  </div>
+
+                  <div class="flex flex-col items-end gap-2">
+                    <span data-i18n="app1Category" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-400/20">
+                      لعبة استراتيجية تنافسية
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                      <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                      <span data-i18n="statusLive">متاح الآن</span>
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Title & Domain Tag -->
+                <h3 data-i18n="app1Title" class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mb-2 group-hover:text-indigo-600 dark:group-hover:text-indigo-300 transition-colors">
+                  صراع الصناديق
+                </h3>
+                <p class="text-xs sm:text-sm font-mono font-semibold text-indigo-600 dark:text-cyan-400 mb-4" dir="ltr">
+                  clashofboxes.com
+                </p>
+
+                <!-- Rich Description -->
+                <p data-i18n="app1Desc" class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+                  لعبة ذكاء وتحدٍ استراتيجية مستوحاة من المنافسة الكلاسيكية بإخراج عصري متطور؛ واجه لاعبين حقيقيين أونلاين أو أصدقاءك في جولات حماسية للسيطرة على أكبر عدد من الصناديق وتصدّر قوائم المتصدرين.
+                </p>
+
+                <!-- Feature Tags -->
+                <div class="flex flex-wrap gap-2 mb-8">
+                  <span data-i18n="app1Tag1" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/70">مباريات أونلاين مباشرة</span>
+                  <span data-i18n="app1Tag2" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/70">لوحة متصدرين وتحديات</span>
+                  <span data-i18n="app1Tag3" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/70">غرف خاصة مع الأصدقاء</span>
+                </div>
+              </div>
+
+              <!-- Direct Action Link to Clash of Boxes Official Website -->
+              <a
+                id="link-clash"
+                href="https://clashofboxes.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full inline-flex items-center justify-between px-6 py-4 rounded-2xl font-bold text-sm sm:text-base text-white bg-gradient-to-r from-indigo-600 via-violet-600 to-blue-600 hover:from-indigo-500 hover:via-violet-500 hover:to-cyan-500 shadow-lg shadow-indigo-600/25 group-hover:shadow-indigo-500/40 transition-all"
+              >
+                <span data-i18n="app1Cta">الدخول إلى موقع صراع الصناديق</span>
+                <span class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center">
+                  <svg class="w-5 h-5 rtl-flip group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                  </svg>
+                </span>
+              </a>
+            </div>
+          </article>
+
+          <!-- ========== APP 2: WALAI (ولائي) ========== -->
+          <article class="group relative rounded-3xl p-[1.5px] bg-gradient-to-br from-emerald-500/50 via-teal-500/30 to-amber-400/40 hover:from-emerald-400 hover:via-teal-400 hover:to-amber-400 transition-all duration-300 shadow-xl shadow-emerald-950/10 dark:shadow-emerald-950/40 hover:-translate-y-1.5">
+            <div class="relative h-full rounded-[22.5px] bg-white dark:bg-surface p-7 sm:p-9 flex flex-col justify-between overflow-hidden">
+
+              <!-- Decorative Corner Glow -->
+              <div class="absolute -top-20 -end-20 w-56 h-56 bg-emerald-500/15 dark:bg-emerald-500/20 rounded-full blur-3xl group-hover:scale-125 transition-transform duration-500 pointer-events-none"></div>
+
+              <div>
+                <!-- Card Header: Icon + Category Badge -->
+                <div class="flex items-start justify-between gap-4 mb-6">
+                  <!-- Custom Inline SVG Icon for Walai -->
+                  <div class="w-18 h-18 sm:w-20 sm:h-20 p-3.5 rounded-2xl bg-gradient-to-br from-emerald-500 via-teal-600 to-amber-500 shadow-lg shadow-emerald-600/30 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                    <svg class="w-11 h-11 text-white" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <!-- Smart Loyalty Card & Star Crown Emblem -->
+                      <rect x="6" y="12" width="36" height="24" rx="6" stroke="white" stroke-width="2.8" fill="white" fill-opacity="0.15"/>
+                      <path d="M6 20H42" stroke="white" stroke-width="2.5" stroke-opacity="0.8"/>
+                      <path d="M24 23L25.9 26.8L30 27.4L27 30.3L27.7 34.4L24 32.4L20.3 34.4L21 30.3L18 27.4L22.1 26.8L24 23Z" fill="#FDE047"/>
+                      <circle cx="13" cy="16" r="1.8" fill="white"/>
+                      <circle cx="19" cy="16" r="1.8" fill="white" fill-opacity="0.7"/>
+                    </svg>
+                  </div>
+
+                  <div class="flex flex-col items-end gap-2">
+                    <span data-i18n="app2Category" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-400/20">
+                      نظام ولاء ومكافآت ذكي
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                      <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                      <span data-i18n="statusLive">متاح الآن</span>
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Title & Domain Tag -->
+                <h3 data-i18n="app2Title" class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mb-2 group-hover:text-emerald-600 dark:group-hover:text-emerald-300 transition-colors">
+                  تطبيق ولائي
+                </h3>
+                <p class="text-xs sm:text-sm font-mono font-semibold text-emerald-600 dark:text-emerald-400 mb-4" dir="ltr">
+                  walai.neizad.com
+                </p>
+
+                <!-- Rich Description -->
+                <p data-i18n="app2Desc" class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+                  منظومة الولاء والمكافآت الرقمية المصممة لربط العملاء بمتاجرهم المفضلة؛ اجمع النقاط بسهولة، واستبدلها بمكافآت وعروض حصرية عبر تجربة رقمية سريعة وذكية للتجار والعملاء على حد سواء.
+                </p>
+
+                <!-- Feature Tags -->
+                <div class="flex flex-wrap gap-2 mb-8">
+                  <span data-i18n="app2Tag1" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/70">نقاط ومكافآت فورية</span>
+                  <span data-i18n="app2Tag2" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/70">بطاقات ولاء رقمية</span>
+                  <span data-i18n="app2Tag3" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/70">حلول ذكية للمتاجر</span>
+                </div>
+              </div>
+
+              <!-- Direct Action Link to Walai Official Website -->
+              <a
+                id="link-walai"
+                href="https://walai.neizad.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full inline-flex items-center justify-between px-6 py-4 rounded-2xl font-bold text-sm sm:text-base text-white bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 hover:from-emerald-500 hover:via-teal-500 hover:to-cyan-500 shadow-lg shadow-emerald-600/25 group-hover:shadow-emerald-500/40 transition-all"
+              >
+                <span data-i18n="app2Cta">الدخول إلى موقع ولائي</span>
+                <span class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center">
+                  <svg class="w-5 h-5 rtl-flip group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                  </svg>
+                </span>
+              </a>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Future Expansion Teaser Banner -->
+        <div class="mt-8 rounded-3xl p-6 sm:p-7 bg-gradient-to-r from-slate-100 to-indigo-50/70 dark:from-slate-900/90 dark:to-indigo-950/40 border border-slate-200/90 dark:border-slate-800 flex flex-col md:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-4 text-center md:text-start flex-col sm:flex-row">
+            <div class="w-12 h-12 rounded-2xl bg-indigo-600/10 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-300 flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+            </div>
+            <div>
+              <h4 data-i18n="comingSoonTitle" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">
+                تطبيقات جديدة قيد التطوير داخل منظومة نيزاد
+              </h4>
+              <p data-i18n="comingSoonDesc" class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-0.5">
+                نعمل باستمرار على توسيع منصتنا بإصدارات وتطبيقات مبتكرة تواكب احتياجات المستخدمين في المنطقة والعالم.
+              </p>
+            </div>
+          </div>
+          <span data-i18n="comingSoonBadge" class="px-4 py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-300 border border-slate-200 dark:border-slate-700 shrink-0">
+            قريباً في 2026
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PLATFORM PILLARS / FEATURES ==================== -->
+    <section id="features" class="py-14 sm:py-20 border-t border-slate-200/70 dark:border-slate-800/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="text-center max-w-3xl mx-auto mb-12">
+          <h2 data-i18n="featuresHeading" class="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white mb-4">
+            لماذا منظومة نيزاد؟
+          </h2>
+          <p data-i18n="featuresSubheading" class="text-base text-slate-600 dark:text-slate-400">
+            نجمع بين الهندسة البرمجية المتينة والتصميم العصري لتقديم منتجات رقمية يعتمد عليها المستخدم كل يوم.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Feature 1 -->
+          <div class="p-6 rounded-3xl bg-white dark:bg-surface border border-slate-200/80 dark:border-slate-800/90 hover:border-indigo-400/60 dark:hover:border-indigo-500/50 transition-all shadow-sm">
+            <div class="w-12 h-12 rounded-2xl bg-indigo-100 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+            </div>
+            <h3 data-i18n="feat1Title" class="text-lg font-extrabold text-slate-900 dark:text-white mb-2">سرعة فائقة واستقرار</h3>
+            <p data-i18n="feat1Desc" class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              بنية تحتية موزّعة تضمن فتح الواجهات فوراً واتصالاً سلساً للتطبيقات دون تأخير.
+            </p>
+          </div>
+
+          <!-- Feature 2 -->
+          <div class="p-6 rounded-3xl bg-white dark:bg-surface border border-slate-200/80 dark:border-slate-800/90 hover:border-cyan-400/60 dark:hover:border-cyan-500/50 transition-all shadow-sm">
+            <div class="w-12 h-12 rounded-2xl bg-cyan-100 dark:bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+            </div>
+            <h3 data-i18n="feat2Title" class="text-lg font-extrabold text-slate-900 dark:text-white mb-2">أمان وموثوقية عالية</h3>
+            <p data-i18n="feat2Desc" class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              حماية شاملة لبيانات المستخدمين عبر بروتوكولات تشفير حديثة وخوادم معزولة لكل تطبيق.
+            </p>
+          </div>
+
+          <!-- Feature 3 -->
+          <div class="p-6 rounded-3xl bg-white dark:bg-surface border border-slate-200/80 dark:border-slate-800/90 hover:border-emerald-400/60 dark:hover:border-emerald-500/50 transition-all shadow-sm">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-100 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <h3 data-i18n="feat3Title" class="text-lg font-extrabold text-slate-900 dark:text-white mb-2">تجربة متجاوبة بالكامل</h3>
+            <p data-i18n="feat3Desc" class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              واجهات مصممة بعناية لتعمل بسلاسة مثالية على الهواتف الذكية والأجهزة اللوحية والحواسيب.
+            </p>
+          </div>
+
+          <!-- Feature 4 -->
+          <div class="p-6 rounded-3xl bg-white dark:bg-surface border border-slate-200/80 dark:border-slate-800/90 hover:border-amber-400/60 dark:hover:border-amber-500/50 transition-all shadow-sm">
+            <div class="w-12 h-12 rounded-2xl bg-amber-100 dark:bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+              </svg>
+            </div>
+            <h3 data-i18n="feat4Title" class="text-lg font-extrabold text-slate-900 dark:text-white mb-2">تطوير وابتكار مستمر</h3>
+            <p data-i18n="feat4Desc" class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              تحديثات متواصلة ومزايا جديدة مبنية على تفاعل المستخدمين لتقديم أفضل قيمة ممكنة.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABOUT NEIZAD SECTION ==================== -->
+    <section id="about" class="py-14 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-3xl p-8 sm:p-12 lg:p-14 bg-gradient-to-br from-indigo-950 via-slate-900 to-slate-950 text-white border border-indigo-500/20 shadow-2xl relative overflow-hidden">
+          <!-- Subtle decorative ring -->
+          <div class="absolute -bottom-24 -end-24 w-72 h-72 rounded-full border-[24px] border-cyan-400/10 pointer-events-none"></div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+            <div class="lg:col-span-7">
+              <span data-i18n="aboutBadge" class="inline-block px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/10 text-cyan-300 border border-white/10 mb-4">
+                عن منصة نيزاد (NEIZAD)
+              </span>
+              <h2 data-i18n="aboutHeading" class="text-2xl sm:text-4xl font-black leading-tight mb-5">
+                منظومة رقمية طموحة تبني تطبيقات تترك أثراً حقيقياً
+              </h2>
+              <p data-i18n="aboutText1" class="text-slate-300 text-sm sm:text-base leading-relaxed mb-4">
+                انطلقت منصة <strong class="text-white">NEIZAD</strong> لتكون حاضنة تقنية متكاملة تضم مشاريع رقمية متعددة المجالات؛ بدءاً من الألعاب التنافسية التفاعلية مثل <strong class="text-cyan-300">صراع الصناديق</strong>، وصولاً إلى الحلول التجارية الذكية وأنظمة ولاء العملاء مثل <strong class="text-emerald-300">ولائي</strong>.
+              </p>
+              <p data-i18n="aboutText2" class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                نركّز على تقديم تجربة مستخدم سلسة، وأداء فائق السرعة، وهوية عربية وعالمية متكاملة تجمع بين البساطة والاحترافية.
+              </p>
+            </div>
+
+            <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+              <div class="p-5 rounded-2xl bg-white/5 backdrop-blur border border-white/10">
+                <div class="text-cyan-300 font-extrabold text-base mb-1" data-i18n="aboutCard1Title">رؤيتنا</div>
+                <p class="text-slate-300 text-xs sm:text-sm leading-relaxed" data-i18n="aboutCard1Desc">
+                  بناء منظومة تطبيقات رائدة تجمع الترفيه الذكي والخدمات الرقمية تحت سقف واحد موثوق.
+                </p>
+              </div>
+              <div class="p-5 rounded-2xl bg-white/5 backdrop-blur border border-white/10">
+                <div class="text-emerald-300 font-extrabold text-base mb-1" data-i18n="aboutCard2Title">التزامنا بالجودة</div>
+                <p class="text-slate-300 text-xs sm:text-sm leading-relaxed" data-i18n="aboutCard2Desc">
+                  فصل الواجهات السريعة عن الخوادم الخلفية لضمان وصول فوري وموثوقية مستمرة على مدار الساعة.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT & FOOTER ==================== -->
+    <footer id="contact" class="pt-12 pb-10 border-t border-slate-200 dark:border-slate-800/90 bg-white/70 dark:bg-obsidian/90 backdrop-blur">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-slate-200 dark:border-slate-800/80">
+
+          <!-- Brand Column -->
+          <div class="md:col-span-5">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-cyan-500 flex items-center justify-center shadow-md">
+                <span class="text-white font-black text-lg">N</span>
+              </div>
+              <span class="text-xl font-black text-slate-900 dark:text-white tracking-tight">NEIZAD</span>
+            </div>
+            <p data-i18n="footerDesc" class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed max-w-sm">
+              الموقع الرسمي لمنصة نيزاد — بوابتك الموحدة إلى تطبيق صراع الصناديق وتطبيق ولائي وكافة مشاريعنا الرقمية القادمة.
+            </p>
+          </div>
+
+          <!-- Quick App Links -->
+          <div class="md:col-span-3">
+            <h4 data-i18n="footerAppsTitle" class="text-sm font-extrabold text-slate-900 dark:text-white uppercase tracking-wider mb-4">
+              تطبيقات المنصة
+            </h4>
+            <ul class="space-y-2.5 text-sm">
+              <li>
+                <a href="https://clashofboxes.com" target="_blank" rel="noopener noreferrer" class="text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-cyan-400 transition-colors flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+                  <span data-i18n="app1Title">صراع الصناديق</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://walai.neizad.com" target="_blank" rel="noopener noreferrer" class="text-slate-600 dark:text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                  <span data-i18n="app2Title">تطبيق ولائي</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Contact & Support -->
+          <div class="md:col-span-4">
+            <h4 data-i18n="footerContactTitle" class="text-sm font-extrabold text-slate-900 dark:text-white uppercase tracking-wider mb-4">
+              التواصل والدعم
+            </h4>
+            <p data-i18n="footerContactHint" class="text-sm text-slate-600 dark:text-slate-400 mb-3">
+              للاستفسارات، الشراكات، أو الدعم الفني الخاص بتطبيقات المنصة:
+            </p>
+            <div class="flex items-center gap-2">
+              <button
+                id="copy-email-btn"
+                type="button"
+                class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/90 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 border border-slate-200 dark:border-slate-700 text-sm font-semibold text-slate-800 dark:text-slate-200 transition-all active:scale-95"
+              >
+                <svg class="w-4 h-4 text-indigo-500 dark:text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+                <span dir="ltr">support@neizad.com</span>
+                <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Copyright Bar -->
+        <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+          <p data-i18n="copyright">© 2026 منصة نيزاد (NEIZAD). جميع الحقوق محفوظة.</p>
+          <p class="font-mono text-xs text-slate-400 dark:text-slate-500" dir="ltr">neizad.com</p>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ==================== INTERACTIVE SCRIPT (I18N, THEME, CLIPBOARD) ==================== -->
+  <script>
+    /**
+     * Platform Configuration & External Links
+     * You can easily update any app URL here if needed.
+     */
+    const PLATFORM_CONFIG = {
+      clashOfBoxesUrl: 'https://clashofboxes.com',
+      walaiUrl: 'https://walai.neizad.com',
+      supportEmail: 'support@neizad.com'
+    };
+
+    /**
+     * Complete Arabic & English Translation Dictionary
+     */
+    const TRANSLATIONS = {
+      ar: {
+        pageTitle: 'نيزاد | منصة التطبيقات والحلول الرقمية',
+        langSwitchLabel: 'English',
+        brandTagline: 'منصة التطبيقات الذكية',
+        navApps: 'تطبيقات المنصة',
+        navFeatures: 'مميزات نيزاد',
+        navAbout: 'عن المنصة',
+        navContact: 'تواصل معنا',
+
+        heroBadge: 'منصة نيزاد الرسمية • منظومة تطبيقات رقمية متكاملة',
+        heroTitlePrefix: 'بوابتك الموحدة إلى عالم',
+        heroTitleHighlight: 'تطبيقات نيزاد',
+        heroSubtitle: 'نطوّر في منصة NEIZAD تطبيقات وألعاباً رقمية حديثة تجمع بين المتعة التنافسية والحلول الذكية للولاء والمكافآت، بتجربة سريعة ومصممة بأعلى معايير الجودة.',
+        heroCtaPrimary: 'تصفح تطبيقات المنصة',
+        heroCtaSecondary: 'تعرّف على رؤيتنا',
+
+        statApps: 'تطبيقات رئيسية فعالة',
+        statUptime: 'استجابة فورية للواجهات',
+        statBilingual: 'دعم كامل للعربية والإنجليزية',
+        statCloud: 'بنية سحابية متطورة',
+
+        appsEyebrow: 'تطبيقاتنا الرسمية',
+        appsHeading: 'تطبيقات منصة نيزاد',
+        appsSubheading: 'اختر التطبيق الذي ترغب باستكشافه للانتقال مباشرة إلى موقعه الرسمي والاطلاع على كافة المزايا وروابط التحميل.',
+        statusLive: 'متاح الآن',
+
+        app1Category: 'لعبة استراتيجية تنافسية',
+        app1Title: 'صراع الصناديق',
+        app1Desc: 'لعبة ذكاء وتحدٍ استراتيجية مستوحاة من المنافسة الكلاسيكية بإخراج عصري متطور؛ واجه لاعبين حقيقيين أونلاين أو أصدقاءك في جولات حماسية للسيطرة على أكبر عدد من الصناديق وتصدّر قوائم المتصدرين.',
+        app1Tag1: 'مباريات أونلاين مباشرة',
+        app1Tag2: 'لوحة متصدرين وتحديات',
+        app1Tag3: 'غرف خاصة مع الأصدقاء',
+        app1Cta: 'الدخول إلى موقع صراع الصناديق',
+
+        app2Category: 'نظام ولاء ومكافآت ذكي',
+        app2Title: 'تطبيق ولائي',
+        app2Desc: 'منظومة الولاء والمكافآت الرقمية المصممة لربط العملاء بمتاجرهم المفضلة؛ اجمع النقاط بسهولة، واستبدلها بمكافآت وعروض حصرية عبر تجربة رقمية سريعة وذكية للتجار والعملاء على حد سواء.',
+        app2Tag1: 'نقاط ومكافآت فورية',
+        app2Tag2: 'بطاقات ولاء رقمية',
+        app2Tag3: 'حلول ذكية للمتاجر',
+        app2Cta: 'الدخول إلى موقع ولائي',
+
+        comingSoonTitle: 'تطبيقات جديدة قيد التطوير داخل منظومة نيزاد',
+        comingSoonDesc: 'نعمل باستمرار على توسيع منصتنا بإصدارات وتطبيقات مبتكرة تواكب احتياجات المستخدمين في المنطقة والعالم.',
+        comingSoonBadge: 'قريباً في 2026',
+
+        featuresHeading: 'لماذا منظومة نيزاد؟',
+        featuresSubheading: 'نجمع بين الهندسة البرمجية المتينة والتصميم العصري لتقديم منتجات رقمية يعتمد عليها المستخدم كل يوم.',
+        feat1Title: 'سرعة فائقة واستقرار',
+        feat1Desc: 'بنية تحتية موزّعة تضمن فتح الواجهات فوراً واتصالاً سلساً للتطبيقات دون تأخير.',
+        feat2Title: 'أمان وموثوقية عالية',
+        feat2Desc: 'حماية شاملة لبيانات المستخدمين عبر بروتوكولات تشفير حديثة وخوادم معزولة لكل تطبيق.',
+        feat3Title: 'تجربة متجاوبة بالكامل',
+        feat3Desc: 'واجهات مصممة بعناية لتعمل بسلاسة مثالية على الهواتف الذكية والأجهزة اللوحية والحواسيب.',
+        feat4Title: 'تطوير وابتكار مستمر',
+        feat4Desc: 'تحديثات متواصلة ومزايا جديدة مبنية على تفاعل المستخدمين لتقديم أفضل قيمة ممكنة.',
+
+        aboutBadge: 'عن منصة نيزاد (NEIZAD)',
+        aboutHeading: 'منظومة رقمية طموحة تبني تطبيقات تترك أثراً حقيقياً',
+        aboutText1: 'انطلقت منصة NEIZAD لتكون حاضنة تقنية متكاملة تضم مشاريع رقمية متعددة المجالات؛ بدءاً من الألعاب التنافسية التفاعلية مثل صراع الصناديق، وصولاً إلى الحلول التجارية الذكية وأنظمة ولاء العملاء مثل ولائي.',
+        aboutText2: 'نركّز على تقديم تجربة مستخدم سلسة، وأداء فائق السرعة، وهوية عربية وعالمية متكاملة تجمع بين البساطة والاحترافية.',
+        aboutCard1Title: 'رؤيتنا',
+        aboutCard1Desc: 'بناء منظومة تطبيقات رائدة تجمع الترفيه الذكي والخدمات الرقمية تحت سقف واحد موثوق.',
+        aboutCard2Title: 'التزامنا بالجودة',
+        aboutCard2Desc: 'فصل الواجهات السريعة عن الخوادم الخلفية لضمان وصول فوري وموثوقية مستمرة على مدار الساعة.',
+
+        footerDesc: 'الموقع الرسمي لمنصة نيزاد — بوابتك الموحدة إلى تطبيق صراع الصناديق وتطبيق ولائي وكافة مشاريعنا الرقمية القادمة.',
+        footerAppsTitle: 'تطبيقات المنصة',
+        footerContactTitle: 'التواصل والدعم',
+        footerContactHint: 'للاستفسارات، الشراكات، أو الدعم الفني الخاص بتطبيقات المنصة:',
+        copyright: '© 2026 منصة نيزاد (NEIZAD). جميع الحقوق محفوظة.',
+        copiedMsg: 'تم نسخ البريد الإلكتروني بنجاح!'
+      },
+      en: {
+        pageTitle: 'NEIZAD | Digital Applications & Solutions Platform',
+        langSwitchLabel: 'العربية',
+        brandTagline: 'Smart Apps Ecosystem',
+        navApps: 'Platform Apps',
+        navFeatures: 'Why NEIZAD',
+        navAbout: 'About',
+        navContact: 'Contact',
+
+        heroBadge: 'Official NEIZAD Platform • Connected Digital Ecosystem',
+        heroTitlePrefix: 'Your Unified Gateway to',
+        heroTitleHighlight: 'NEIZAD Applications',
+        heroSubtitle: 'At NEIZAD, we craft modern mobile applications and interactive games combining competitive fun with smart loyalty solutions—engineered for speed, elegance, and reliability.',
+        heroCtaPrimary: 'Explore Platform Apps',
+        heroCtaSecondary: 'Discover Our Vision',
+
+        statApps: 'Flagship Live Apps',
+        statUptime: 'Instant Edge Loading',
+        statBilingual: 'Full Arabic & English Support',
+        statCloud: 'Modern Cloud Architecture',
+
+        appsEyebrow: 'Our Official Products',
+        appsHeading: 'NEIZAD Platform Applications',
+        appsSubheading: 'Select any application below to visit its official website directly and explore features and download links.',
+        statusLive: 'Live Now',
+
+        app1Category: 'Competitive Strategy Game',
+        app1Title: 'Clash of Boxes',
+        app1Desc: 'A modern competitive strategy game inspired by classic grid-capture duels. Challenge live online players or friends in fast-paced tactical matches, capture the most boxes, and climb the leaderboards.',
+        app1Tag1: 'Real-Time Online Matches',
+        app1Tag2: 'Leaderboards & Challenges',
+        app1Tag3: 'Private Rooms with Friends',
+        app1Cta: 'Visit Clash of Boxes Official Site',
+
+        app2Category: 'Smart Loyalty & Rewards',
+        app2Title: 'Walai App',
+        app2Desc: 'A smart digital loyalty and rewards platform connecting customers with their favorite brands. Collect points effortlessly and redeem exclusive offers through a seamless experience for merchants and shoppers alike.',
+        app2Tag1: 'Instant Points & Rewards',
+        app2Tag2: 'Digital Loyalty Cards',
+        app2Tag3: 'Smart Merchant Tools',
+        app2Cta: 'Visit Walai Official Site',
+
+        comingSoonTitle: 'New Applications in Development at NEIZAD',
+        comingSoonDesc: 'We continuously expand our ecosystem with innovative digital products designed for users across the region and beyond.',
+        comingSoonBadge: 'Coming in 2026',
+
+        featuresHeading: 'Why the NEIZAD Ecosystem?',
+        featuresSubheading: 'We unite solid software engineering with refined product design to deliver dependable everyday digital experiences.',
+        feat1Title: 'Blazing Speed & Stability',
+        feat1Desc: 'Decoupled static frontends and modern cloud architecture ensure instant loading without cold-start delays.',
+        feat2Title: 'Security & Reliability',
+        feat2Desc: 'End-to-end encryption standards and isolated backend services keep user accounts and data protected.',
+        feat3Title: 'Fully Responsive Design',
+        feat3Desc: 'Carefully crafted interfaces that adapt seamlessly across smartphones, tablets, and desktop screens.',
+        feat4Title: 'Continuous Innovation',
+        feat4Desc: 'Regular updates and community-driven enhancements that keep every platform app ahead of the curve.',
+
+        aboutBadge: 'About NEIZAD Platform',
+        aboutHeading: 'An Ambitious Digital Hub Building Meaningful Products',
+        aboutText1: 'NEIZAD was founded as an integrated technology platform uniting diverse digital products—from interactive multiplayer gaming like Clash of Boxes to smart commercial loyalty solutions like Walai.',
+        aboutText2: 'We focus on intuitive user experiences, ultra-fast performance, and a refined bilingual identity built to scale.',
+        aboutCard1Title: 'Our Vision',
+        aboutCard1Desc: 'To build a trusted multi-app ecosystem bringing smart entertainment and everyday digital services under one roof.',
+        aboutCard2Title: 'Commitment to Quality',
+        aboutCard2Desc: 'Separating instant static portals from dedicated backend servers for 24/7 responsiveness and reliability.',
+
+        footerDesc: 'The official hub of NEIZAD — your unified gateway to Clash of Boxes, Walai, and our upcoming digital applications.',
+        footerAppsTitle: 'Platform Apps',
+        footerContactTitle: 'Contact & Support',
+        footerContactHint: 'For inquiries, partnerships, or technical support across our applications:',
+        copyright: '© 2026 NEIZAD Platform. All rights reserved.',
+        copiedMsg: 'Email address copied to clipboard!'
+      }
+    };
+
+    // Current application state
+    let currentLang = 'ar';
+    let toastTimeout = null;
+
+    /**
+     * Applies the chosen language across the DOM, updates dir (RTL/LTR) and font family.
+     */
+    function applyLanguage(lang) {
+      try {
+        currentLang = lang === 'en' ? 'en' : 'ar';
+        const dict = TRANSLATIONS[currentLang];
+        const htmlEl = document.documentElement;
+
+        // Update HTML language and reading direction
+        htmlEl.lang = currentLang;
+        htmlEl.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+
+        // Switch primary font family cleanly
+        document.body.classList.remove('font-ar', 'font-en');
+        document.body.classList.add(currentLang === 'ar' ? 'font-ar' : 'font-en');
+
+        // Update document title & switcher button text
+        document.title = dict.pageTitle;
+        const langLabel = document.getElementById('lang-label');
+        if (langLabel) langLabel.textContent = dict.langSwitchLabel;
+
+        // Update all translatable nodes
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key]) {
+            el.textContent = dict[key];
+          }
+        });
+
+        // Persist user preference safely
+        try {
+          localStorage.setItem('neizad_lang', currentLang);
+        } catch (_) {}
+      } catch (err) {
+        console.error('Language switch error:', err);
+      }
+    }
+
+    /**
+     * Toggles dark/light mode and saves preference.
+     */
+    function toggleTheme() {
+      const htmlEl = document.documentElement;
+      const isDark = htmlEl.classList.toggle('dark');
+      try {
+        localStorage.setItem('neizad_theme', isDark ? 'dark' : 'light');
+      } catch (_) {}
+    }
+
+    /**
+     * Shows a sleek toast notification (never uses alert()).
+     */
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const msgEl = document.getElementById('toast-message');
+      if (!container || !msgEl) return;
+
+      msgEl.textContent = message;
+      container.classList.remove('opacity-0', 'translate-y-2');
+      container.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        container.classList.remove('opacity-100', 'translate-y-0');
+        container.classList.add('opacity-0', 'translate-y-2');
+      }, 2800);
+    }
+
+    /**
+     * Copies text safely using an off-screen textarea + document.execCommand('copy')
+     * to guarantee compatibility across all browsers and iframe previews.
+     */
+    function copyTextToClipboard(text) {
+      try {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = text;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast(TRANSLATIONS[currentLang].copiedMsg);
+      } catch (err) {
+        console.error('Copy failed:', err);
+      }
+    }
+
+    /**
+     * Initialize page state & event listeners on load.
+     */
+    document.addEventListener('DOMContentLoaded', () => {
+      // Sync app links from central config
+      const clashLink = document.getElementById('link-clash');
+      const walaiLink = document.getElementById('link-walai');
+      if (clashLink) clashLink.href = PLATFORM_CONFIG.clashOfBoxesUrl;
+      if (walaiLink) walaiLink.href = PLATFORM_CONFIG.walaiUrl;
+
+      // Restore saved theme & language preferences if available
+      try {
+        const savedTheme = localStorage.getItem('neizad_theme');
+        if (savedTheme === 'light') {
+          document.documentElement.classList.remove('dark');
+        }
+        const savedLang = localStorage.getItem('neizad_lang');
+        applyLanguage(savedLang === 'en' ? 'en' : 'ar');
+      } catch (_) {
+        applyLanguage('ar');
+      }
+
+      // Language toggle click
+      const langToggleBtn = document.getElementById('lang-toggle');
+      if (langToggleBtn) {
+        langToggleBtn.addEventListener('click', () => {
+          applyLanguage(currentLang === 'ar' ? 'en' : 'ar');
+        });
+      }
+
+      // Theme toggle click
+      const themeToggleBtn = document.getElementById('theme-toggle');
+      if (themeToggleBtn) {
+        themeToggleBtn.addEventListener('click', toggleTheme);
+      }
+
+      // Mobile menu toggle
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', () => {
+          mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+          link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+      }
+
+      // Copy support email button
+      const copyEmailBtn = document.getElementById('copy-email-btn');
+      if (copyEmailBtn) {
+        copyEmailBtn.addEventListener('click', () => {
+          copyTextToClipboard(PLATFORM_CONFIG.supportEmail);
+        });
+      }
+    });
+  </script>
+</body>
+</html>
